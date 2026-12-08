@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Електронна театральна програмка вистави «Свінгери».">
+  <title>СВІНГЕРИ — театральна програмка</title>
+  <meta name="claude:search" content="Електронна театральна програмка комедії: афіша, опис, банер збору, актори з фото, ролями та Instagram, творці, оцінки й відгуки глядачів із зірочками. Темна сторінка з рожевими неоновими й золотими акцентами, для телефона.">
+  <style>
+    :root {
+      --bg:#09090b; --panel:#151518; --text:#f5f0ee; --muted:#c9c0bd;
+      --pink:#ff6689; --gold:#e9a548; --line:#383033; --card:#171619;
+    }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:Arial, Helvetica, sans-serif; line-height:1.55;
+    }
+    .page { width:min(100%, 900px); margin:0 auto; background:#0d0d10; }
+    .hero { width:100%; display:block; height:auto; aspect-ratio:864/552; }
+    .facts {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+      padding:18px 5%; background:#151518; border-bottom:1px solid var(--line);
+    }
+    .fact { display:flex; align-items:center; gap:10px; min-width:0; }
+    .fact .symbol { color:var(--pink); font-size:25px; }
+    .fact small { display:block; color:var(--gold); font-size:10px; letter-spacing:.07em; text-transform:uppercase; }
+    .fact strong { display:block; font-size:14px; font-weight:500; }
+    section { padding:27px 5%; border-bottom:1px solid var(--line); }
+    h2 {
+      margin:0 0 15px; color:var(--gold); font-size:24px; line-height:1.2;
+      font-weight:500; letter-spacing:.02em; text-transform:uppercase;
+    }
+    h2:after { content:""; display:block; width:34px; height:3px; background:var(--pink); margin-top:9px; }
+    .about p { margin:0 0 12px; color:#eee7e5; font-size:17px; line-height:1.65; }
+    .about .hl { color:var(--pink); font-weight:700; white-space:nowrap; }
+    .cast-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+    .cast-grid .actor { flex:0 1 calc((100% - 28px) / 3); }
+    .actor {
+      overflow:hidden; border:1px solid #60432f; border-radius:17px;
+      background:linear-gradient(145deg,#211b1b,#111114); text-align:center;
+    }
+    .photo {
+      aspect-ratio:4/5; display:flex; align-items:center; justify-content:center;
+      color:#b9a8a4; background:radial-gradient(ellipse at 50% 35%,#51413d,#211b1b 58%,#121215);
+      font-size:13px; overflow:hidden;
+    }
+    .photo img { width:100%; height:100%; object-fit:cover; object-position:50% 15%; display:block; }
+    .actor-info { padding:10px 7px 12px; }
+    .actor-name { color:#ff7a99; font-size:16px; line-height:1.25; font-weight:800; letter-spacing:.02em; text-transform:uppercase; text-shadow:0 0 12px rgba(255,102,137,.45); }
+    .actor-role { color:#f4ece9; font-size:14px; margin-top:3px; }
+    .insta {
+      display:inline-flex; align-items:center; justify-content:center; gap:7px; margin-top:10px;
+      padding:8px 14px; border-radius:999px; color:#fff; font-size:13px; font-weight:700; text-decoration:none;
+      background:linear-gradient(45deg,#f9a03c 0%,#ee2a7b 45%,#8a3ab9 100%);
+      box-shadow:0 4px 14px rgba(238,42,123,.35); max-width:100%;
+    }
+    .insta svg { width:18px; height:18px; flex:none; }
+    .insta:active { transform:scale(.97); filter:brightness(1.1); }
+    .credits-rating { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .credit { margin:0 0 13px; }
+    .credit small { color:var(--pink); display:block; text-transform:uppercase; font-size:10px; letter-spacing:.04em; }
+    .credit strong { font-size:14px; font-weight:400; }
+    .stars { display:flex; gap:8px; margin:12px 0; }
+    .star {
+      appearance:none; border:0; background:none; color:var(--gold); padding:0;
+      font-size:34px; line-height:1; cursor:pointer;
+    }
+    .star[aria-pressed="true"] { color:var(--pink); }
+    .review-copy { color:var(--muted); font-size:13px; margin:0 0 14px; }
+    .outline-btn {
+      display:inline-block; border:1px solid var(--pink); border-radius:9px;
+      padding:11px 22px; color:var(--pink); background:transparent;
+      text-decoration:none; font:inherit; cursor:pointer;
+    }
+    .outline-btn[disabled] { opacity:.6; cursor:wait; }
+
+    /* Середня оцінка, форма й відгуки */
+    .score { display:flex; align-items:baseline; gap:10px; margin:0 0 4px; }
+    .score .big { font-size:40px; line-height:1; color:var(--gold); font-variant-numeric:tabular-nums; }
+    .score .s { color:var(--gold); letter-spacing:.1em; } .score .s i { color:#4a3d3a; font-style:normal; }
+    .score small { color:var(--muted); font-size:13px; }
+    .rform { display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+    .rform label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+    .rform input[type=text], .rform textarea {
+      font:16px/1.45 Arial, Helvetica, sans-serif; color:var(--text); background:#0d0d10;
+      border:1px solid var(--line); border-radius:9px; padding:10px 12px; width:100%;
+    }
+    .rform input[type=text]:focus, .rform textarea:focus { outline:none; border-color:var(--pink); }
+    .rform textarea { min-height:84px; resize:vertical; }
+    .count { align-self:flex-end; font-size:11px; color:var(--muted); margin-top:-6px; }
+    .hp { position:absolute; left:-9999px; }
+    .status { margin:0; min-height:1.4em; font-size:13px; color:var(--muted); }
+    .status.ok { color:var(--pink); }
+    .reviews { list-style:none; margin:22px 0 0; padding:0; display:flex; flex-direction:column; }
+    .reviews li { padding:12px 0; border-top:1px solid var(--line); }
+    .reviews .meta { display:flex; justify-content:space-between; gap:12px; font-size:12px; color:var(--muted); }
+    .reviews .meta .s { color:var(--gold); letter-spacing:.08em; } .reviews .meta .s i { color:#4a3d3a; font-style:normal; }
+    .reviews p { margin:4px 0 0; font-size:15px; overflow-wrap:anywhere; }
+    .reviews.scroll { overflow-y:auto; overscroll-behavior:contain; padding-right:6px;
+      -webkit-mask-image:linear-gradient(180deg,#000 88%,transparent); mask-image:linear-gradient(180deg,#000 88%,transparent); }
+
+    /* Збір */
+    .ad { display:flex; flex-direction:column; gap:10px; }
+    .ad a.ban { display:block; aspect-ratio:3/1; overflow:hidden; background:#000; border:1px solid #76502e; border-radius:15px; }
+    .ad video, .ad img { display:block; width:100%; height:100%; object-fit:cover; }
+    .ad .go { align-self:center; color:var(--pink); text-decoration:none; font-size:15px; padding:6px 4px; }
+
+    .share {
+      margin:24px 5%; padding:20px; border:1px solid #76502e; border-radius:15px;
+      background:linear-gradient(110deg,#211416,#111114 45%,#211416);
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+    }
+    .share strong { color:#f4d9d5; font-size:15px; display:block; }
+    .share p { color:var(--muted); font-size:13px; margin:4px 0 0; }
+    .share button { flex:none; }
+    footer { text-align:center; padding:8px 15px 28px; color:#c9b9b5; font-size:12px; }
+    footer b { display:block; color:var(--gold); font-weight:400; font-size:10px; letter-spacing:.08em; }
+    @media (max-width:620px) {
+      .facts { padding:14px 4%; gap:7px; }
+      .fact { gap:6px; }
+      .fact .symbol { font-size:20px; }
+      .fact small { font-size:8px; }
+      .fact strong { font-size:12px; }
+      section { padding:23px 5%; }
+      h2 { font-size:21px; }
+      .about p { font-size:16px; }
+      .cast-grid { gap:12px; }
+      .cast-grid .actor { flex-basis:calc((100% - 12px) / 2); }
+      .actor-name { font-size:15px; }
+      .credits-rating { grid-template-columns:1fr; gap:22px; }
+      .share { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <img class="hero" src="assets/hero.webp" alt="Вистава «Свінгери» — комедія" width="864" height="552">
+
+    <div class="facts" aria-label="Інформація про виставу">
+      <div class="fact"><span class="symbol">◷</span><div><small>Тривалість</small><strong>1 год 40 хв</strong></div></div>
+      <div class="fact"><span class="symbol">⑯</span><div><small>Вікове обмеження</small><strong>16+</strong></div></div>
+      <div class="fact"><span class="symbol">♧</span><div><small>Жанр</small><strong>Комедія</strong></div></div>
+    </div>
+
+    <section class="about">
+      <h2>Про виставу</h2>
+      <p>Усе почалося зі звичайного оголошення в інтернеті та бажання урізноманітнити сімейне життя, не боячись експериментів. Та, як кажуть, бійтеся своїх бажань: іноді вони збуваються. Усе йшло чудово… доки ці бажання не почали здійснюватися.</p>
+      <p>Іскрометна комедія <span class="hl">«СВІНГЕРИ»</span> від MODERN THEATER ставить незручні запитання, а її герої намагаються знайти на них відповіді. Шалений успіх вистави дав поштовх до створення нових комедій про пригоди героїв цієї неймовірної історії: <span class="hl">«50 ВІДТІНКІВ ШЛЮБУ»</span> та <span class="hl">«ДІВЧАТА БЕЗ КОМПЛЕКСІВ»</span>.</p>
+    </section>
+
+    <section class="ad" aria-label="Збір на підтримку військових">
+      <h2>Підтримайте збір</h2>
+      <a class="ban" href="https://send.monobank.ua/jar/4NBFFEniZX" target="_blank" rel="noopener">
+        <video id="adv" src="assets/zbir.mp4" poster="assets/zbir-poster.webp" autoplay muted loop playsinline webkit-playsinline
+          disablepictureinpicture disableremoteplayback preload="auto" width="1200" height="400"
+          aria-label="Підтримай збір! 406-та артилерійська бригада, 66-й дивізіон"></video>
+      </a>
+      <a class="go" href="https://send.monobank.ua/jar/4NBFFEniZX" target="_blank" rel="noopener">Відкрити банку Monobank →</a>
+    </section>
+
+    <section>
+      <h2>Актори</h2>
+      <div class="cast-grid">
+        <article class="actor">
+          <div class="photo"><img src="assets/pozdniakov.webp" alt="Сергій Поздняков" width="360" height="480" loading="lazy" decoding="async"></div>
+          <div class="actor-info"><div class="actor-name">Сергій Поздняков</div><div class="actor-role">Валерій</div><a class="insta" href="https://www.instagram.com/svpozdnykov/" target="_blank" rel="noopener" aria-label="Instagram: Сергій Поздняков"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
+        </article>
+        <article class="actor">
+          <div class="photo"><img src="assets/baitalenko.webp" alt="Тетяна Байталенко" width="360" height="480" loading="lazy" decoding="async"></div>
+          <div class="actor-info"><div class="actor-name">Тетяна Байталенко</div><div class="actor-role">Діана</div><a class="insta" href="https://www.instagram.com/tetianabaytalenko/" target="_blank" rel="noopener" aria-label="Instagram: Тетяна Байталенко"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
+        </article>
+        <article class="actor">
+          <div class="photo"><img src="assets/oleshko.webp" alt="Марія Олешко" width="360" height="480" loading="lazy" decoding="async"></div>
+          <div class="actor-info"><div class="actor-name">Марія Олешко</div><div class="actor-role">Наталя</div><a class="insta" href="https://www.instagram.com/_maria.oleshko_/" target="_blank" rel="noopener" aria-label="Instagram: Марія Олешко"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
+        </article>
+        <article class="actor">
+          <div class="photo"><img src="assets/danylchenko.webp" alt="Руслан Данильченко" width="360" height="480" loading="lazy" decoding="async"></div>
+          <div class="actor-info"><div class="actor-name">Руслан Данильченко</div><div class="actor-role">Руслан</div><a class="insta" href="https://www.instagram.com/danilasokolov1969/" target="_blank" rel="noopener" aria-label="Instagram: Руслан Данильченко"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
+        </article>
+        <article class="actor">
+          <div class="photo"><img src="assets/kushnirenko.webp" alt="Ілля Кушніренко" width="360" height="480" loading="lazy" decoding="async"></div>
+          <div class="actor-info"><div class="actor-name">Ілля Кушніренко</div><div class="actor-role">Дмитро</div><a class="insta" href="https://www.instagram.com/ili_icon/" target="_blank" rel="noopener" aria-label="Instagram: Ілля Кушніренко"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="credits-rating">
+        <div>
+          <h2>Творці вистави</h2>
+          <div class="credit"><small>Режисер-постановник</small><strong>Дмитро Рачковський</strong></div>
+        </div>
+        <div>
+          <h2>Оцініть виставу</h2>
+          <div class="score" id="score" aria-live="polite" hidden></div>
+          <form class="rform" id="form" novalidate>
+            <div class="stars" role="group" aria-label="Оцінка вистави">
+              <button class="star" type="button" aria-label="1 зірка" aria-pressed="false">☆</button>
+              <button class="star" type="button" aria-label="2 зірки" aria-pressed="false">☆</button>
+              <button class="star" type="button" aria-label="3 зірки" aria-pressed="false">☆</button>
+              <button class="star" type="button" aria-label="4 зірки" aria-pressed="false">☆</button>
+              <button class="star" type="button" aria-label="5 зірок" aria-pressed="false">☆</button>
+            </div>
+            <p class="review-copy">Ваша думка дуже важлива для нас!</p>
+            <label for="fname">Ваше ім'я (необов'язково)
+              <input type="text" id="fname" name="name" maxlength="40" autocomplete="given-name">
+            </label>
+            <label for="ftext">Кілька слів про виставу
+              <textarea id="ftext" name="text" maxlength="300"></textarea>
+            </label>
+            <span class="count" id="count">0 / 300</span>
+            <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div><button class="outline-btn" id="send" type="submit">Залишити відгук</button></div>
+            <p class="status" id="status" role="status"></p>
+          </form>
+        </div>
+      </div>
+      <ul class="reviews" id="list"></ul>
+    </section>
+
+    <div class="share">
+      <div><strong>Враження тривають!</strong><p id="shareNote">Поділіться програмкою зі своїми друзями</p></div>
+      <button class="outline-btn" type="button" id="shareBtn">Поділитися ↗</button>
+    </div>
+    <footer>Дякуємо, що ви з нами!<b>ПРИЄМНОГО ПЕРЕГЛЯДУ!</b></footer>
+  </main>
+
+  <script>
+    // Адреса веб-застосунку Google Apps Script «Свінгери». Поки порожня — відгуки не надсилаються, статистика не рахується.
+    const API = "https://script.google.com/macros/s/AKfycbyCL_DBg4pCK_hPFtwZq4vukEsndWOsRD6coQs4gs1nGSQ7kFAN0GB_heN2-n7o9eWE/exec";
+
+    (function(){
+      const $ = id => document.getElementById(id);
+      const form = $("form"), status = $("status"), list = $("list"), score = $("score"), text = $("ftext");
+      const stars = [...document.querySelectorAll('.star')];
+      let rating = 0, items = [], avg = 0, count = 0;
+
+      function pick(n){
+        rating = n;
+        stars.forEach((s, i) => { s.textContent = i < n ? '★' : '☆'; s.setAttribute('aria-pressed', i < n ? 'true' : 'false'); });
+      }
+      stars.forEach((s, i) => s.addEventListener('click', () => pick(i + 1)));
+      text.addEventListener('input', () => { $("count").textContent = text.value.length + " / 300"; });
+
+      const starLine = n => { const r = Math.round(n); return '<span class="s" aria-label="' + n.toFixed(1) + ' із 5">' + '★'.repeat(r) + '<i>' + '★'.repeat(5 - r) + '</i></span>'; };
+      function word(n){ const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return "оцінка"; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "оцінки"; return "оцінок"; }
+
+      function render(){
+        if (count) { score.hidden = false; score.innerHTML = '<span class="big">' + avg.toFixed(1) + '</span>' + starLine(avg) + '<small>' + count + ' ' + word(count) + '</small>'; }
+        list.textContent = "";
+        items.filter(i => i.text).slice(0, 50).forEach(i => {
+          const li = document.createElement("li");
+          const meta = document.createElement("div"); meta.className = "meta";
+          const who = document.createElement("span"); who.textContent = i.name || "Глядач";
+          const st = document.createElement("span"); st.innerHTML = starLine(Number(i.rating) || 0);
+          meta.append(who, st);
+          const p = document.createElement("p"); p.textContent = i.text;
+          li.append(meta, p); list.append(li);
+        });
+        requestAnimationFrame(fit);
+      }
+      // перші 5 відгуків видно одразу, решта — прокручуванням
+      function fit(){
+        const li = list.children;
+        if (li.length > 5) { list.style.maxHeight = (li[4].offsetTop + li[4].offsetHeight - li[0].offsetTop + 24) + "px"; list.classList.add("scroll"); }
+        else { list.style.maxHeight = ""; list.classList.remove("scroll"); }
+      }
+
+      if (API) {
+        // Прихований лічильник відвідувань: відкриття + унікальний телефон за день
+        let uniq = "1";
+        try { const d = new Date().toISOString().slice(0, 10); if (localStorage.getItem("sv-day") === d) uniq = "0"; else localStorage.setItem("sv-day", d); } catch (_) {}
+        fetch(API + "?action=list&visit=1&uniq=" + uniq).then(r => r.json()).then(d => { avg = d.avg || 0; count = d.count || 0; items = d.items || []; render(); }).catch(() => {});
+      }
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        if (!rating) { status.className = "status"; status.textContent = "Оберіть кількість зірок, будь ласка."; return; }
+        if ($("website").value) return;
+        if (!API) { status.className = "status"; status.textContent = "Відгуки поки не підключені. Спробуйте пізніше."; return; }
+        const data = { rating: String(rating), name: $("fname").value.trim(), text: text.value.trim() };
+        $("send").disabled = true; status.className = "status"; status.textContent = "Надсилаємо…";
+        fetch(API, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) })
+          .then(() => {
+            count += 1; avg = ((avg * (count - 1)) + rating) / count;
+            items.unshift({ rating, name: data.name, text: data.text }); render();
+            form.reset(); pick(0); $("count").textContent = "0 / 300";
+            status.className = "status ok"; status.textContent = "Дякуємо! Ваш відгук надіслано.";
+          })
+          .catch(() => { status.textContent = "Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз."; })
+          .finally(() => { $("send").disabled = false; });
+      });
+
+      // Поділитися
+      $("shareBtn").addEventListener("click", async () => {
+        const note = $("shareNote");
+        if (navigator.share) { try { await navigator.share({ title: document.title, url: location.href }); } catch (e) {} return; }
+        try { await navigator.clipboard.writeText(location.href); note.textContent = "Посилання скопійовано — надішліть його друзям!"; }
+        catch (e) { note.textContent = "Скопіюйте адресу сторінки з браузера: " + location.href; }
+      });
+
+      // Банер збору: відео одразу; якщо телефон не дозволяє автозапуск — лишається картинка
+      const v = $("adv");
+      if (v) {
+        v.muted = true; v.defaultMuted = true;
+        let ok = false;
+        const toImage = () => { if (ok) return; ok = true; const img = new Image(); img.src = "assets/zbir-poster.webp"; img.alt = v.getAttribute("aria-label"); img.width = 1200; img.height = 400; v.replaceWith(img); };
+        v.addEventListener("playing", () => { ok = true; });
+        const p = v.play(); if (p && p.catch) p.catch(toImage);
+        setTimeout(() => { if (!ok && (v.paused || v.readyState < 2)) toImage(); }, 3000);
+      }
+
+      // Лічильник натискань на банер збору (бачите тільки ви, вкладка «Збір» у таблиці)
+      document.querySelectorAll(".ad a").forEach(a => a.addEventListener("click", () => {
+        if (!API) return;
+        let uniq = "1";
+        try { const d = new Date().toISOString().slice(0, 10); if (localStorage.getItem("sv-click") === d) uniq = "0"; else localStorage.setItem("sv-click", d); } catch (_) {}
+        const url = API + "?click=1&uniq=" + uniq;
+        try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch (_) {}
+        try { fetch(url, { mode: "no-cors", keepalive: true }); } catch (_) {}
+      }));
+    })();
+  </script>
+</body>
+</html>
